@@ -1,0 +1,52 @@
+version: '3.4'
+
+services:
+  
+  payflowapi:
+    image: payflowapi:latest
+    build:
+      context: .
+      dockerfile: PayFlowAPI/Dockerfile  ## Este é o caminho do Dockerfile
+    ports:
+      - "5000:80"  ## Redireciona a porta 80 do container para a porta 5000 local
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development  ## Você pode mudar para Production em produção
+    networks:
+      - payflow-network
+
+networks:
+  payflow-network:
+    driver: bridge
+
+  fastpayapi:
+    image: fastpayapi:latest
+    build:
+      context: .
+      dockerfile: FastPayAPI/Dockerfile  ## O caminho para o Dockerfile do FastPayAPI
+    ports:
+      - "5003:80"  ## Mapeia a porta 80 do contêiner para a porta 5003 local
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development  ## Define o ambiente como Desenvolvimento
+    networks:
+      - payflow-network
+
+networks:
+  payflow-network:
+    driver: bridge
+
+  securepayapi:
+    image: securepayapi:latest
+    build:
+      context: .
+      dockerfile: SecurePayAPI/Dockerfile  ## O caminho para o Dockerfile do SecurePayAPI
+    ports:
+      - "5004:80"  ## Mapeia a porta 80 do contêiner para a porta 5004 local
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development  ## Define o ambiente como Desenvolvimento
+    networks:
+      - payflow-network
+
+networks:
+  payflow-network:
+    driver: bridge
+
